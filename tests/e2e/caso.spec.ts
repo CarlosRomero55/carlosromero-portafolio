@@ -54,7 +54,8 @@ test.describe('proyectos, casos y catálogo', () => {
 
   test('el caso trae vista previa para compartir (og:image)', async ({ request }) => {
     const html = await (await request.get('/es/proyectos/shrimp-intelligence-ecuador')).text()
-    expect(html).toMatch(/<meta property="og:image" content="[^"]*\/proyectos\/shrimp\/01_resumen\.webp"/)
+    // PNG generado con el título y las cifras del caso (LinkedIn no muestra bien WebP).
+    expect(html).toMatch(/<meta property="og:image" content="[^"]*\/compartir\/proyecto\/es\/shrimp-intelligence-ecuador\.png"/)
   })
 
   test('Pork to China cuenta su historia en 6 pasos, con datos accesibles y fuentes', async ({ page }) => {

@@ -1,5 +1,6 @@
 import '@fontsource/fira-code/500.css'
 import '@fontsource-variable/inter'
+import '@fontsource-variable/archivo/wdth.css'
 import '@/styles/global.css'
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'

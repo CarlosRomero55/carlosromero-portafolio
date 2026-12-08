@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     descripcion: a.seoDescripcion ?? a.resumen,
     alternas,
     propia: rutaArticulo(locale, slug),
+    imagen: `/compartir/articulo/${locale}/${slug}.png`,
   })
   return {
     ...base,
@@ -40,7 +41,6 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
       ...base.openGraph,
       type: 'article',
       publishedTime: a.fecha,
-      ...(a.portada ? { images: [{ url: a.portada.url, alt: a.portada.alt }] } : {}),
     },
   }
 }
@@ -89,7 +89,7 @@ export default async function DetalleArticulo({ params }: P) {
             <aside className="tarjeta-base" style={{ padding: 'var(--space-4)', marginTop: 'var(--space-5)' }} data-section="relacionado">
               <p className="sobretitulo">{t('relacionado')}</p>
               <a className="enlace-flecha" href={rutaProyecto(locale, a.proyecto.slug)}>
-                {a.proyecto.titulo} · {t('verCaso')} <span aria-hidden="true">→</span>
+                {a.proyecto.titulo} · {t('verCaso')}
               </a>
             </aside>
           )}

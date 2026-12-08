@@ -40,10 +40,10 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     descripcion: p.seoDescripcion ?? p.titular ?? p.resumen,
     alternas,
     propia: rutaProyecto(locale, slug),
+    // Vista previa al compartir en LinkedIn o WhatsApp: título del caso y sus cifras (PNG, que LinkedIn sí muestra).
+    imagen: `/compartir/proyecto/${locale}/${slug}.png`,
   })
-  // Vista previa al compartir en LinkedIn o WhatsApp: la imagen principal del caso.
-  const imagen = p.portada ?? p.capturas[0] ?? null
-  return imagen ? { ...base, openGraph: { ...base.openGraph, images: [{ url: imagen.url, alt: imagen.alt }] } } : base
+  return base
 }
 
 const tieneTexto = (r: RichText) => Boolean(r && /"text":"[^"]*\S/.test(JSON.stringify(r)))

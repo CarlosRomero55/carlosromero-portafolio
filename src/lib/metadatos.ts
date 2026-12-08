@@ -8,12 +8,15 @@ export function metadatos({
   descripcion,
   alternas,
   propia,
+  imagen,
 }: {
   locale: Locale
   titulo: string
   descripcion: string
   alternas: Alternas
   propia: string
+  /** Ruta de la imagen para compartir; por defecto la general del sitio en ese idioma. */
+  imagen?: string
 }): Metadata {
   const languages: Record<string, string> = {}
   for (const l of ['es', 'en'] as const) if (alternas[l]) languages[l] = urlAbsoluta(alternas[l]!)
@@ -29,6 +32,8 @@ export function metadatos({
       siteName: 'Carlos Romero',
       locale: locale === 'es' ? 'es_EC' : 'en_US',
       type: 'website',
+      images: [{ url: urlAbsoluta(imagen ?? `/compartir/${locale}.png`), width: 1200, height: 630, alt: titulo }],
     },
+    twitter: { card: 'summary_large_image' },
   }
 }

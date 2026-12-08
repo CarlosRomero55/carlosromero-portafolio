@@ -38,7 +38,7 @@ export default async function Servicios({ params }: P) {
       <header className="contenedor cabecera-pagina" data-section="cabecera">
         <p className="sobretitulo">{t('eyebrow')}</p>
         <h1>
-          {t('tituloA')} <span className="grad">{t('tituloB')}</span>
+          {t('tituloA')} {t('tituloB')}
         </h1>
         <p className="lead">{t('intro')}</p>
       </header>

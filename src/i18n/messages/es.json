@@ -32,14 +32,14 @@
     "destacados": "Proyectos destacados",
     "queHago": "Qué hago",
     "verServicios": "Ver todos los servicios",
-    "herramientas": "Herramientas",
-    "destacadoEyebrow": "// PROYECTO DESTACADO",
-    "queHagoEyebrow": "// SERVICIOS",
+    "herramientas": "Trabajo con",
     "verCatalogo": "Ver catálogo completo",
-    "proyectosEyebrow": "// PROYECTOS",
     "todosProyectos": "Ver todos los proyectos",
     "ctaTitulo": "¿Tienes un proyecto en mente?",
-    "ctaTexto": "Cuéntame qué necesitas y te digo cómo puedo ayudarte."
+    "ctaTexto": "Cuéntame qué necesitas y te digo cómo puedo ayudarte.",
+    "promesa": "Ordeno los datos de tu negocio para que decidas con cifras, no a ojo.",
+    "confianza": "{proyectos} proyectos publicados, {demos} con demo que puedes probar hoy.",
+    "certificado": "Certificado {nombre}."
   },
   "sobreMi": {
     "titulo": "Sobre mí",
@@ -58,7 +58,7 @@
     "intro": "Trabajo por proyectos. Elige el problema que se parece al tuyo: cada servicio dice qué entrego y con qué herramientas.",
     "cta": "¿Tienes un proyecto en mente?",
     "vacio": "Pronto publicaré mis servicios.",
-    "eyebrow": "// SERVICIOS",
+    "eyebrow": "Servicios",
     "tituloA": "Lo que puedo hacer",
     "tituloB": "por tu negocio",
     "grupoDatos": "Datos",
@@ -71,7 +71,6 @@
     "probarDemo": "Probar demo",
     "proximamente": "PRÓXIMAMENTE",
     "enPreparacion": "Ejemplo en preparación",
-    "comoEyebrow": "// CÓMO TRABAJO",
     "comoTitulo": "De la pregunta a la entrega",
     "paso1": "Entender la pregunta",
     "paso1Texto": "Qué decisión quieres tomar y con qué datos cuentas.",
@@ -113,15 +112,15 @@
       "ambos": "Análisis · Ingeniería",
       "web": "Sistema web a medida"
     },
-    "eyebrow": "// PROYECTOS",
+    "eyebrow": "Proyectos",
     "filtroTodos": "Todos",
     "filtroDatos": "Datos",
     "filtroWeb": "Sistemas web",
     "filtros": "Filtrar proyectos",
     "verCaso": "Ver caso",
     "probarDemo": "Probar demo",
-    "casoEyebrow": "// CASO",
-    "enResumen": "// EN RESUMEN",
+    "casoEyebrow": "Caso de estudio",
+    "enResumen": "En resumen",
     "contexto": "Contexto y pregunta",
     "queHice": "Qué hice",
     "queEncontre": "Qué encontré",
@@ -208,11 +207,14 @@
     "hecho": "Hecho con Next.js y Payload"
   },
   "error": {
-    "noEncontrado": "Página no encontrada",
-    "volver": "Volver al inicio"
+    "noEncontrado": "Esta página no existe",
+    "volver": "Volver al inicio",
+    "explicacion": "Puede que el enlace esté mal escrito o que la página haya cambiado de dirección. Desde aquí puedes seguir.",
+    "verProyectos": "Ver proyectos",
+    "quizas": "Quizás buscabas"
   },
   "articulos": {
-    "eyebrow": "// ARTÍCULOS",
+    "eyebrow": "Artículos",
     "titulo": "Artículos",
     "intro": "Notas sobre cómo trabajo con datos: decisiones, errores y lo que aprendí en cada proyecto.",
     "vacio": "Pronto publicaré el primer artículo.",
@@ -221,5 +223,11 @@
     "publicado": "Publicado el {fecha}",
     "relacionado": "Proyecto relacionado",
     "verCaso": "Ver el caso"
+  },
+  "og": {
+    "rol": "Analista de datos en Guayaquil",
+    "promesa": "Ordeno los datos de tu negocio para que decidas con cifras, no a ojo.",
+    "caso": "Caso de estudio",
+    "articulo": "Artículo"
   }
 }

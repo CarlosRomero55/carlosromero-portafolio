@@ -57,7 +57,7 @@ export async function TarjetaServicio({ locale, s, encabezado = 'h3' }: { locale
                 {t('probarDemo')} ↗
               </a>
             ) : (
-              s.ejemplo && <a href={rutaProyecto(locale, s.ejemplo.slug)}>{t('verCaso')} →</a>
+              s.ejemplo && <a href={rutaProyecto(locale, s.ejemplo.slug)}>{t('verCaso')}</a>
             )}
           </>
         )}

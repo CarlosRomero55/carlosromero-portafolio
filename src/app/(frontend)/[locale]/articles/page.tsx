@@ -66,7 +66,7 @@ export default async function Articulos({ params }: P) {
                       </ul>
                     )}
                     <span className="pc__ver" aria-hidden="true">
-                      {t('leer')} →
+                      {t('leer')}
                     </span>
                   </div>
                 </article>

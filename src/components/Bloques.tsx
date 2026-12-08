@@ -8,7 +8,6 @@ export async function ComoTrabajo({ locale }: { locale: Locale }) {
   return (
     <section className="seccion" data-section="como-trabajo" aria-labelledby="h-como">
       <div className="contenedor">
-        <p className="sobretitulo">{t('comoEyebrow')}</p>
         <h2 id="h-como" style={{ fontSize: 'var(--fs-h2)', marginBottom: 'var(--space-5)' }}>
           {t('comoTitulo')}
         </h2>

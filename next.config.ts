@@ -21,6 +21,8 @@ const seguridad = [
 ]
 
 const nextConfig: NextConfig = {
+  // Fuentes de las imágenes para compartir (se leen del disco en el servidor).
+  outputFileTracingIncludes: { '/compartir/**': ['./assets/og/**'] },
   poweredByHeader: false,
   serverExternalPackages: ['@react-pdf/renderer'],
   images: { localPatterns: [{ pathname: '/api/media/file/**' }] },

@@ -32,14 +32,14 @@
     "destacados": "Featured projects",
     "queHago": "What I do",
     "verServicios": "See all services",
-    "herramientas": "Tools",
-    "destacadoEyebrow": "// FEATURED PROJECT",
-    "queHagoEyebrow": "// SERVICES",
+    "herramientas": "I work with",
     "verCatalogo": "See the full catalog",
-    "proyectosEyebrow": "// PROJECTS",
     "todosProyectos": "See all projects",
     "ctaTitulo": "Have a project in mind?",
-    "ctaTexto": "Tell me what you need and I will tell you how I can help."
+    "ctaTexto": "Tell me what you need and I will tell you how I can help.",
+    "promesa": "I put your business data in order so you decide with numbers, not hunches.",
+    "confianza": "{proyectos} published projects, {demos} with a demo you can try today.",
+    "certificado": "Certified {nombre}."
   },
   "sobreMi": {
     "titulo": "About",
@@ -58,7 +58,7 @@
     "intro": "I work on a project basis. Pick the problem that looks like yours: each service shows what I deliver and with which tools.",
     "cta": "Have a project in mind?",
     "vacio": "Services will be published soon.",
-    "eyebrow": "// SERVICES",
+    "eyebrow": "Services",
     "tituloA": "What I can do",
     "tituloB": "for your business",
     "grupoDatos": "Data",
@@ -71,7 +71,6 @@
     "probarDemo": "Try the demo",
     "proximamente": "COMING SOON",
     "enPreparacion": "Example in progress",
-    "comoEyebrow": "// HOW I WORK",
     "comoTitulo": "From the question to delivery",
     "paso1": "Understand the question",
     "paso1Texto": "Which decision you want to make and what data you have.",
@@ -113,15 +112,15 @@
       "ambos": "Analysis · Engineering",
       "web": "Custom web system"
     },
-    "eyebrow": "// PROJECTS",
+    "eyebrow": "Projects",
     "filtroTodos": "All",
     "filtroDatos": "Data",
     "filtroWeb": "Web systems",
     "filtros": "Filter projects",
     "verCaso": "View case",
     "probarDemo": "Try the demo",
-    "casoEyebrow": "// CASE",
-    "enResumen": "// AT A GLANCE",
+    "casoEyebrow": "Case study",
+    "enResumen": "In short",
     "contexto": "Context and question",
     "queHice": "What I did",
     "queEncontre": "What I found",
@@ -208,11 +207,14 @@
     "hecho": "Built with Next.js and Payload"
   },
   "error": {
-    "noEncontrado": "Page not found",
-    "volver": "Back to home"
+    "noEncontrado": "This page does not exist",
+    "volver": "Back to home",
+    "explicacion": "The link may be mistyped or the page may have moved. You can keep going from here.",
+    "verProyectos": "View projects",
+    "quizas": "Maybe you were looking for"
   },
   "articulos": {
-    "eyebrow": "// ARTICLES",
+    "eyebrow": "Articles",
     "titulo": "Articles",
     "intro": "Notes on how I work with data: decisions, mistakes and what I learned in each project.",
     "vacio": "The first article is coming soon.",
@@ -221,5 +223,11 @@
     "publicado": "Published {fecha}",
     "relacionado": "Related project",
     "verCaso": "View the case"
+  },
+  "og": {
+    "rol": "Data analyst in Guayaquil, Ecuador",
+    "promesa": "I put your business data in order so you decide with numbers, not hunches.",
+    "caso": "Case study",
+    "articulo": "Article"
   }
 }

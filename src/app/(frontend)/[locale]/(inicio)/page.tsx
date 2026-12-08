@@ -5,7 +5,7 @@ import { Pagina } from '@/components/Pagina'
 import { TarjetaProyecto } from '@/components/TarjetaProyecto'
 import { TarjetaServicio } from '@/components/TarjetaServicio'
 import type { Locale } from '@/i18n/routing'
-import { getPerfil, getProyectos, getServicios } from '@/lib/data/public'
+import { getCertificaciones, getPerfil, getProyectos, getServicios } from '@/lib/data/public'
 import { metadatos } from '@/lib/metadatos'
 import { alternasDe, ruta } from '@/lib/rutas'
 
@@ -13,7 +13,10 @@ type P = { params: Promise<{ locale: Locale }> }
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale } = await params
-  const [t, perfil] = await Promise.all([getTranslations({ locale, namespace: 'meta' }), getPerfil(locale)])
+  const [t, perfil] = await Promise.all([
+    getTranslations({ locale, namespace: 'meta' }),
+    getPerfil(locale),
+  ])
   return {
     ...metadatos({
       locale,
@@ -29,16 +32,27 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 export default async function Inicio({ params }: P) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, tp, perfil, proyectos, servicios] = await Promise.all([
+  const [t, tp, perfil, proyectos, servicios, certificaciones] = await Promise.all([
     getTranslations({ locale, namespace: 'inicio' }),
     getTranslations({ locale, namespace: 'proyectos' }),
     getPerfil(locale),
     getProyectos(locale),
     getServicios(locale),
+    getCertificaciones(locale),
   ])
-  const [nombre, ...apellidos] = perfil.nombrePublico.split(' ')
-  const destacados = [...proyectos].sort((a, b) => Number(b.destacado) - Number(a.destacado)).slice(0, 3)
-  const herramientas = [...new Set(proyectos.flatMap((p) => p.tecnologias).concat(servicios.flatMap((s) => s.herramientas)))].slice(0, 9)
+  // Cifras de confianza: se calculan de lo publicado, nunca se escriben a mano.
+  const conDemo = proyectos.filter((p) => p.demo).length
+  const certPrincipal =
+    certificaciones.find((c) => c.estado === 'obtenida' && /PL-300/i.test(c.nombre)) ??
+    certificaciones.find((c) => c.estado === 'obtenida')
+  const destacados = [...proyectos]
+    .sort((a, b) => Number(b.destacado) - Number(a.destacado))
+    .slice(0, 3)
+  const herramientas = [
+    ...new Set(
+      proyectos.flatMap((p) => p.tecnologias).concat(servicios.flatMap((s) => s.herramientas)),
+    ),
+  ].slice(0, 9)
   const serviciosInicio = servicios.filter((s) => s.estado === 'disponible').slice(0, 3)
 
   const jsonLd = {
@@ -46,7 +60,9 @@ export default async function Inicio({ params }: P) {
     '@type': 'Person',
     name: perfil.nombrePublico,
     jobTitle: perfil.titular || undefined,
-    address: perfil.ubicacion ? { '@type': 'PostalAddress', addressLocality: perfil.ubicacion } : undefined,
+    address: perfil.ubicacion
+      ? { '@type': 'PostalAddress', addressLocality: perfil.ubicacion }
+      : undefined,
     sameAs: [perfil.linkedin, perfil.github].filter(Boolean),
   }
 
@@ -59,10 +75,15 @@ export default async function Inicio({ params }: P) {
       <section className="contenedor hero" data-section="hero">
         <div>
           {perfil.disponible && <p className="punto-disponible">{t('disponible')}</p>}
-          <h1 className="hero__nombre">
-            {nombre} <em className="grad">{apellidos.join(' ')}</em>
+          <h1 className="hero__titulo">
+            <span className="hero__nombre">
+              {perfil.nombrePublico}
+              {perfil.titular && <span className="hero__titular">{perfil.titular}</span>}
+            </span>
+            <span className="hero__promesa">
+              <mark>{t('promesa')}</mark>
+            </span>
           </h1>
-          {perfil.titular && <p className="hero__titular">{perfil.titular}</p>}
           {perfil.presentacion && <p className="hero__presentacion">{perfil.presentacion}</p>}
           <div className="hero__acciones">
             <a className="boton boton--primario" href={ruta(locale, '/contact')}>
@@ -72,7 +93,7 @@ export default async function Inicio({ params }: P) {
               {t('descargarCV')}
             </a>
             <a className="enlace-flecha" href={ruta(locale, '/projects')}>
-              {t('verProyectos')} <span aria-hidden="true">→</span>
+              {t('verProyectos')}
             </a>
           </div>
         </div>
@@ -95,34 +116,50 @@ export default async function Inicio({ params }: P) {
         </div>
       </section>
 
-      {herramientas.length > 0 && (
-        <div className="contenedor" data-section="herramientas">
-          <ul className="herramientas" aria-label={t('herramientas')}>
-            <li className="herramientas__titulo" aria-hidden="true">
-              {t('herramientas')}:
-            </li>
-            {herramientas.map((h) => (
-              <li key={h}>{h}</li>
-            ))}
-          </ul>
+      <div className="contenedor" data-section="confianza">
+        <div className="confianza">
+          {proyectos.length > 0 && (
+            <p className="confianza__resumen">
+              {t('confianza', { proyectos: proyectos.length, demos: conDemo })}
+              {certPrincipal && (
+                <>
+                  {' '}
+                  {t('certificado', {
+                    nombre: certPrincipal.nombre
+                      .replace(/^Microsoft Certified:\s*/i, 'Microsoft ')
+                      .replace(/-(?=\d)/g, '\u2011'),
+                  })}
+                </>
+              )}
+            </p>
+          )}
+          {herramientas.length > 0 && (
+            <ul className="herramientas" aria-label={t('herramientas')}>
+              <li className="herramientas__titulo" aria-hidden="true">
+                {t('herramientas')}
+              </li>
+              {herramientas.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          )}
         </div>
-      )}
+      </div>
 
       <section className="seccion" data-section="proyectos">
         <div className="contenedor">
           <div className="seccion__cabeza">
-            <div>
-              <p className="sobretitulo">{t('proyectosEyebrow')}</p>
-              <h2>{t('destacados')}</h2>
-            </div>
+            <h2>{t('destacados')}</h2>
             <a className="enlace-flecha" href={ruta(locale, '/projects')}>
-              {t('todosProyectos')} <span aria-hidden="true">→</span>
+              {t('todosProyectos')}
             </a>
           </div>
           {destacados.length === 0 ? (
             <p className="vacio">{tp('vacio')}</p>
           ) : (
-            <ul className={`proyectos-rejilla proyectos-rejilla--inicio${destacados.length === 1 ? ' proyectos-rejilla--uno' : ''}`}>
+            <ul
+              className={`proyectos-rejilla proyectos-rejilla--inicio${destacados.length === 1 ? ' proyectos-rejilla--uno' : ''}`}
+            >
               {destacados.map((p) => (
                 <li key={p.id}>
                   <TarjetaProyecto locale={locale} p={p} />
@@ -137,12 +174,9 @@ export default async function Inicio({ params }: P) {
         <section className="seccion" data-section="servicios">
           <div className="contenedor">
             <div className="seccion__cabeza">
-              <div>
-                <p className="sobretitulo">{t('queHagoEyebrow')}</p>
-                <h2>{t('queHago')}</h2>
-              </div>
+              <h2>{t('queHago')}</h2>
               <a className="enlace-flecha" href={ruta(locale, '/services')}>
-                {t('verCatalogo')} <span aria-hidden="true">→</span>
+                {t('verCatalogo')}
               </a>
             </div>
             <ul className="catalogo catalogo--tres">
