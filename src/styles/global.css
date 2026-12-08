@@ -1808,6 +1808,25 @@ details.datos-tabla summary {
   margin-top: 0.2rem;
 }
 
+/* ——— Pie de la tarjeta de servicio: demo + cotizar ——— */
+.sv__enlaces {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem 1rem;
+}
+.sv__pie a.sv__cotizar {
+  padding: 0 0.85rem;
+  border: 1px solid var(--vio);
+  border-radius: 6px;
+  color: var(--vio);
+}
+.sv__pie a.sv__cotizar:hover {
+  background: var(--vio);
+  color: var(--tinta-boton);
+}
+
 /* ——— Tono editorial en etiquetas ——— */
 .sobretitulo {
   font-family: var(--font);
@@ -1834,6 +1853,13 @@ details.datos-tabla summary {
 }
 .nota {
   font-size: 0.8rem;
+}
+.sv__etiqueta {
+  font-family: var(--font);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 .pc__tipo {
   font-family: var(--font);

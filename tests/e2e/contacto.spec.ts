@@ -28,3 +28,19 @@ test.describe('formulario', () => {
     await expect(page.getByRole('status')).toContainText('Thank you')
   })
 })
+
+test.describe('llegar a contacto desde una demo o un servicio', () => {
+  test('desde una demo: área y mensaje ya llenos', async ({ page }) => {
+    await page.goto('/es/contacto?desde=demo-pos')
+    await expect(page.locator('#area')).toHaveValue('sistema')
+    await expect(page.locator('#mensaje')).toHaveValue(/Vi la demo/)
+  })
+  test('cada servicio tiene "Pedir cotización" con su área', async ({ page }) => {
+    await page.goto('/es/servicios')
+    const enlaces = page.locator('a.sv__cotizar')
+    expect(await enlaces.count()).toBeGreaterThan(0)
+    await enlaces.first().click()
+    await expect(page).toHaveURL(/\/es\/contacto\?area=/)
+    await expect(page.locator('#area')).not.toHaveValue('')
+  })
+})

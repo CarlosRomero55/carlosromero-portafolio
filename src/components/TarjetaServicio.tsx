@@ -1,8 +1,11 @@
 import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 import type { ServicioPublico } from '@/lib/data/public'
-import { rutaProyecto } from '@/lib/rutas'
+import { ruta, rutaProyecto } from '@/lib/rutas'
 import { Icono } from './Icono'
+
+/** Área del formulario de contacto que corresponde a cada tipo de servicio. */
+const AREA_POR_ICONO: Record<string, string> = { grafico: 'bi', base: 'ingenieria', rayo: 'automatizacion', pantalla: 'sistema', caja: 'sistema', web: 'web' }
 
 export async function TarjetaServicio({ locale, s, encabezado = 'h3' }: { locale: Locale; s: ServicioPublico; encabezado?: 'h2' | 'h3' }) {
   const t = await getTranslations({ locale, namespace: 'servicios' })
@@ -52,13 +55,18 @@ export async function TarjetaServicio({ locale, s, encabezado = 'h3' }: { locale
         ) : (
           <>
             <span className="nota">{s.ejemplo ? t('ejemplo', { titulo: s.ejemplo.titulo }) : ''}</span>
-            {s.demoUrl ? (
-              <a href={s.demoUrl} target="_blank" rel="noopener noreferrer">
-                {t('probarDemo')} ↗
+            <span className="sv__enlaces">
+              {s.demoUrl ? (
+                <a href={s.demoUrl} target="_blank" rel="noopener noreferrer">
+                  {t('probarDemo')} ↗
+                </a>
+              ) : (
+                s.ejemplo && <a href={rutaProyecto(locale, s.ejemplo.slug)}>{t('verCaso')}</a>
+              )}
+              <a className="sv__cotizar" href={`${ruta(locale, '/contact')}?area=${AREA_POR_ICONO[s.icono] ?? 'otro'}`}>
+                {t('cotizar')}
               </a>
-            ) : (
-              s.ejemplo && <a href={rutaProyecto(locale, s.ejemplo.slug)}>{t('verCaso')}</a>
-            )}
+            </span>
           </>
         )}
       </div>

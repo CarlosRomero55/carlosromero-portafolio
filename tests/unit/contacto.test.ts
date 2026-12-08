@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { esquemaContacto } from '@/lib/contact/schema'
+import { areaSugerida, esquemaContacto } from '@/lib/contact/schema'
 import { claveIP, LIMITE_DIARIO, registrarEnvio } from '@/lib/contact/ratelimit'
 
 const valido = {
@@ -66,5 +66,22 @@ describe('límite por IP', () => {
     expect(resultados.slice(0, LIMITE_DIARIO).every(Boolean)).toBe(true)
     expect(resultados[LIMITE_DIARIO]).toBe(false)
     expect(JSON.stringify(filas)).not.toContain('198.51.100.1')
+  })
+})
+
+describe('área sugerida desde una demo o un servicio', () => {
+  it('usa ?area= solo si es un área conocida', () => {
+    expect(areaSugerida('web')).toBe('web')
+    expect(areaSugerida('inventada')).toBe('')
+  })
+  it('traduce ?desde= de cada demo a su área', () => {
+    expect(areaSugerida(undefined, 'demo-pos')).toBe('sistema')
+    expect(areaSugerida(undefined, 'demo-citas')).toBe('sistema')
+    expect(areaSugerida(undefined, 'demo-escuela')).toBe('sistema')
+    expect(areaSugerida(undefined, 'demo-sitio')).toBe('web')
+    expect(areaSugerida(undefined, 'otra-cosa')).toBe('')
+  })
+  it('?area= manda sobre ?desde=', () => {
+    expect(areaSugerida('bi', 'demo-sitio')).toBe('bi')
   })
 })

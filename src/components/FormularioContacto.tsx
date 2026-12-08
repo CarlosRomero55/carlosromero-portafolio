@@ -16,17 +16,23 @@ export function FormularioContacto({
   nonce,
   rutaPrivacidad,
   textos,
+  areaInicial = '',
+  mensajeInicial = '',
 }: {
   locale: 'es' | 'en'
   siteKey: string
   nonce?: string
   rutaPrivacidad: string
   textos: TextosContacto
+  /** Área preseleccionada (llega desde una demo o un servicio). */
+  areaInicial?: string
+  /** Texto inicial del mensaje; la persona lo puede cambiar. */
+  mensajeInicial?: string
 }) {
   const t = (clave: string, vars?: Record<string, string | number>) =>
     (textos[clave] ?? clave).replace(/\{(\w+)\}/g, (_, k: string) => String(vars?.[k] ?? ''))
   const [estado, accion, enviando] = useActionState<EstadoFormulario, FormData>(enviarContacto, { estado: 'inicial' })
-  const [largo, setLargo] = useState(0)
+  const [largo, setLargo] = useState(mensajeInicial.length)
   const [pais, setPais] = useState('EC')
   const formRef = useRef<HTMLFormElement>(null)
   const estadoRef = useRef<HTMLParagraphElement>(null)
@@ -140,7 +146,7 @@ export function FormularioContacto({
         <label htmlFor="area">
           {t('area')} <span className="opcional">({t('obligatorio')})</span>
         </label>
-        <select id="area" name="area" required defaultValue="" {...aria('area')}>
+        <select id="area" name="area" required defaultValue={areaInicial} {...aria('area')}>
           <option value="" disabled>
             {t('elige')}
           </option>
@@ -161,6 +167,7 @@ export function FormularioContacto({
           name="mensaje"
           required
           maxLength={MAX}
+          defaultValue={mensajeInicial}
           onChange={(e) => setLargo(e.target.value.length)}
           aria-describedby={campos.mensaje ? 'e-mensaje a-mensaje' : 'a-mensaje'}
           aria-invalid={campos.mensaje ? true : undefined}

@@ -8,8 +8,24 @@ export const AREAS = [
   'capacitacion',
   'empleo',
   'colaboracion',
+  'sistema',
+  'web',
   'otro',
 ] as const
+
+/** De dónde llega la persona (?desde=demo-pos) → área sugerida en el formulario. */
+const DESDE: Record<string, (typeof AREAS)[number]> = {
+  'demo-pos': 'sistema',
+  'demo-citas': 'sistema',
+  'demo-escuela': 'sistema',
+  'demo-sitio': 'web',
+}
+
+/** Área inicial del formulario a partir de ?area= o ?desde= (solo valores conocidos). */
+export function areaSugerida(area?: string, desde?: string): (typeof AREAS)[number] | '' {
+  if (area && (AREAS as readonly string[]).includes(area)) return area as (typeof AREAS)[number]
+  return (desde && DESDE[desde]) || ''
+}
 
 /** Lista blanca de países: código ISO 3166-1 alfa-2 → prefijo telefónico. */
 export const PAISES: Record<string, { prefijo: string; es: string; en: string }> = {

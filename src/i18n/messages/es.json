@@ -81,7 +81,8 @@
     "paso4": "Entregar",
     "paso4Texto": "Documentación y una sesión para que tu equipo lo use.",
     "ctaTitulo": "¿Tu problema no está en la lista?",
-    "ctaTexto": "Cuéntamelo y te digo si puedo ayudarte."
+    "ctaTexto": "Cuéntamelo y te digo si puedo ayudarte.",
+    "cotizar": "Pedir cotización"
   },
   "proyectos": {
     "titulo": "Proyectos",
@@ -176,6 +177,8 @@
       "capacitacion": "Capacitación",
       "empleo": "Oferta de empleo",
       "colaboracion": "Colaboración",
+      "sistema": "Sistema a medida (inventario, citas, facturación)",
+      "web": "Página web para mi negocio",
       "otro": "Otro (incluye solicitudes sobre tus datos)"
     },
     "errores": {
@@ -183,7 +186,8 @@
       "correo": "Escribe un correo válido.",
       "telefono": "Escribe solo números (6 a 14 dígitos).",
       "largo": "El texto es demasiado largo."
-    }
+    },
+    "vieDemo": "Vi la demo y me interesa algo parecido para mi negocio."
   },
   "privacidad": {
     "titulo": "Aviso de privacidad",

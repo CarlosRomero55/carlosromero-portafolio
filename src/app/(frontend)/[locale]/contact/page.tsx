@@ -2,12 +2,13 @@ import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { FormularioContacto } from '@/components/FormularioContacto'
+import { areaSugerida } from '@/lib/contact/schema'
 import { Pagina } from '@/components/Pagina'
 import type { Locale } from '@/i18n/routing'
 import { metadatos } from '@/lib/metadatos'
 import { alternasDe, ruta } from '@/lib/rutas'
 
-type P = { params: Promise<{ locale: Locale }> }
+type P = { params: Promise<{ locale: Locale }>; searchParams: Promise<{ area?: string; desde?: string }> }
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale } = await params
@@ -21,8 +22,10 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   })
 }
 
-export default async function Contacto({ params }: P) {
+export default async function Contacto({ params, searchParams }: P) {
   const { locale } = await params
+  const { area, desde } = await searchParams
+  const areaInicial = areaSugerida(area, desde)
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'contacto' })
   const nonce = (await headers()).get('x-nonce') ?? undefined
@@ -46,6 +49,8 @@ export default async function Contacto({ params }: P) {
           nonce={nonce}
           rutaPrivacidad={ruta(locale, '/privacy')}
           textos={aplanar(mensajes.contacto)}
+          areaInicial={areaInicial}
+          mensajeInicial={desde?.startsWith('demo-') ? t('vieDemo') : ''}
         />
       </section>
     </Pagina>

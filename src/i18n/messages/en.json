@@ -81,7 +81,8 @@
     "paso4": "Deliver",
     "paso4Texto": "Documentation and a session so your team can use it.",
     "ctaTitulo": "Your problem is not on the list?",
-    "ctaTexto": "Tell me about it and I will let you know if I can help."
+    "ctaTexto": "Tell me about it and I will let you know if I can help.",
+    "cotizar": "Request a quote"
   },
   "proyectos": {
     "titulo": "Projects",
@@ -176,6 +177,8 @@
       "capacitacion": "Training",
       "empleo": "Job offer",
       "colaboracion": "Collaboration",
+      "sistema": "Custom system (inventory, bookings, invoicing)",
+      "web": "Website for my business",
       "otro": "Other (includes requests about your data)"
     },
     "errores": {
@@ -183,7 +186,8 @@
       "correo": "Enter a valid email.",
       "telefono": "Digits only (6 to 14).",
       "largo": "The text is too long."
-    }
+    },
+    "vieDemo": "I saw the demo and I am interested in something similar for my business."
   },
   "privacidad": {
     "titulo": "Privacy notice",
