@@ -37,6 +37,7 @@ export const Servicios: CollectionConfig = {
         { label: 'Rayo (automatización)', value: 'rayo' },
         { label: 'Pantalla (sistema web)', value: 'pantalla' },
         { label: 'Caja (inventario)', value: 'caja' },
+        { label: 'Globo (páginas web)', value: 'web' },
       ],
       admin: { position: 'sidebar' },
     },

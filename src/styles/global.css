@@ -644,7 +644,10 @@ p {
   background: var(--s1);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  transition: border-color 150ms;
+  transition:
+    border-color 150ms,
+    transform 200ms ease,
+    box-shadow 200ms ease;
   height: 100%;
 }
 .pc:hover,
@@ -740,22 +743,26 @@ p {
   gap: var(--space-3);
   margin-top: auto;
 }
-.pc__ver {
+.pc__ver,
+.pc__externo,
+.sv__pie a {
   color: var(--vio);
   font-weight: 600;
   font-size: 0.9rem;
+  text-decoration: none;
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
 }
 .pc__externo {
   position: relative;
   z-index: 1;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--muted);
-  min-height: 2.5rem;
-  display: inline-flex;
-  align-items: center;
+  color: var(--vio-soft);
 }
-.pc__externo:hover {
+.pc__externo:hover,
+.sv__pie a:hover,
+.pc:hover .pc__ver {
   color: var(--fg);
 }
 @media (max-width: 26rem) {
@@ -1287,11 +1294,6 @@ details.datos-tabla summary {
   font-size: 0.85rem;
 }
 .sv__pie a {
-  font-weight: 600;
-  min-height: 2.5rem;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
   flex: none;
 }
 .sv__pie .nota {
@@ -1578,6 +1580,164 @@ details.datos-tabla summary {
 .vacio {
   color: var(--muted);
   font-style: italic;
+}
+
+/* ——— Inicio: 3 destacados. En escritorio el primero ocupa todo el ancho; en celular las tarjetas son compactas ——— */
+@media (min-width: 64rem) {
+  .proyectos-rejilla--inicio > li:first-child {
+    grid-column: 1 / -1;
+  }
+  .proyectos-rejilla--inicio > li:first-child .pc {
+    flex-direction: row;
+  }
+  .proyectos-rejilla--inicio > li:first-child .pc__imagen {
+    flex: 0 0 55%;
+    aspect-ratio: auto;
+    min-height: 100%;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+}
+@media (max-width: 48rem) {
+  .proyectos-rejilla--inicio .pc__datos,
+  .proyectos-rejilla--inicio .pc__cuerpo > .chips {
+    display: none;
+  }
+  .proyectos-rejilla--inicio .pc__cuerpo {
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    gap: 0.6rem;
+  }
+  .proyectos-rejilla--inicio .pc__titulo {
+    font-size: 1.25rem;
+  }
+}
+
+/* ——— Pantallas esqueleto (carga) ——— */
+.esq {
+  display: block;
+  border-radius: 0.4rem;
+  background: var(--s2);
+  max-width: 100%;
+}
+.esq-encabezado {
+  min-height: 4rem;
+}
+.esq-nav {
+  display: flex;
+  gap: var(--space-4);
+}
+.esq-pagina {
+  padding-block: var(--space-6) var(--space-6);
+  display: grid;
+  gap: var(--space-5);
+}
+.esq-cabeza {
+  display: grid;
+  gap: 0.9rem;
+}
+.esq-tarjeta {
+  list-style: none;
+}
+.esq-imagen {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+.esq-tarjeta .pc__cuerpo {
+  gap: 0.9rem;
+}
+.esq-pie {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+}
+.esq-figura {
+  aspect-ratio: 16 / 9;
+  max-height: 28rem;
+  width: 100%;
+  border-radius: var(--radius-card);
+}
+@media (max-width: 48rem) {
+  .esq-nav {
+    display: none;
+  }
+}
+
+/* ——— Animaciones suaves (solo si la persona no pidió reducir movimiento) ——— */
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes brillo {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada escalonada del hero */
+  .hero > div > * {
+    animation: subir 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero > div > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+  .hero > div > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+  .hero > div > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+  .hero > div > :nth-child(5) {
+    animation-delay: 320ms;
+  }
+  .hero > :last-child:not(:first-child) {
+    animation: subir 700ms 200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* Las tarjetas se elevan un poco al pasar el mouse */
+  .pc:hover,
+  .pc:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px -14px rgb(167 139 250 / 0.45);
+  }
+  .pc__ver,
+  .sv__pie a {
+    transition: color 150ms;
+  }
+
+  /* Brillo que recorre los bloques mientras carga (esqueleto y fotos de tarjetas) */
+  .esq,
+  .pc__imagen {
+    background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.05) 50%, transparent 100%);
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: brillo 1.4s ease-in-out infinite;
+  }
+  .pc__imagen {
+    background-color: #0b0f14;
+    /* Bajo la foto: solo unas vueltas, para no repintar sin fin. */
+    animation-iteration-count: 4;
+  }
+}
+/* Secciones aparecen al hacer scroll (navegadores que lo soportan; el resto las ve normal) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > .seccion {
+      animation: subir linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

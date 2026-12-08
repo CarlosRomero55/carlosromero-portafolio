@@ -90,6 +90,8 @@ jobs:
         env:
           PUBLICAR_INGLES: ${{ inputs.publicar_ingles }}
         run: pnpm contenido:v11
+      - name: Icono de Diseño de páginas web (v12)
+        run: pnpm contenido:v12
       - name: Siguiente paso
         run: |
           echo "### Contenido listo" >> "$GITHUB_STEP_SUMMARY"

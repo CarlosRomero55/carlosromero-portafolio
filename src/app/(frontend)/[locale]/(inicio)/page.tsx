@@ -37,7 +37,7 @@ export default async function Inicio({ params }: P) {
     getServicios(locale),
   ])
   const [nombre, ...apellidos] = perfil.nombrePublico.split(' ')
-  const destacados = [...proyectos].sort((a, b) => Number(b.destacado) - Number(a.destacado)).slice(0, 4)
+  const destacados = [...proyectos].sort((a, b) => Number(b.destacado) - Number(a.destacado)).slice(0, 3)
   const herramientas = [...new Set(proyectos.flatMap((p) => p.tecnologias).concat(servicios.flatMap((s) => s.herramientas)))].slice(0, 9)
   const serviciosInicio = servicios.filter((s) => s.estado === 'disponible').slice(0, 3)
 
@@ -122,7 +122,7 @@ export default async function Inicio({ params }: P) {
           {destacados.length === 0 ? (
             <p className="vacio">{tp('vacio')}</p>
           ) : (
-            <ul className={`proyectos-rejilla${destacados.length === 1 ? ' proyectos-rejilla--uno' : ''}`}>
+            <ul className={`proyectos-rejilla proyectos-rejilla--inicio${destacados.length === 1 ? ' proyectos-rejilla--uno' : ''}`}>
               {destacados.map((p) => (
                 <li key={p.id}>
                   <TarjetaProyecto locale={locale} p={p} />

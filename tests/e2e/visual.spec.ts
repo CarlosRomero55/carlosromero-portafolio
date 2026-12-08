@@ -3,6 +3,8 @@ import { expect, test } from '@playwright/test'
 import { TODAS } from './rutas'
 
 test.describe('visual y accesibilidad', () => {
+  // Se revisa la página en reposo: a mitad de una animación de entrada el contraste aún no es el final.
+  test.use({ reducedMotion: 'reduce' })
   for (const ruta of TODAS) {
     test(`${ruta}: sin violaciones graves de axe, sin scroll horizontal, sin errores de CSP`, async ({ page }) => {
       const violacionesCsp: string[] = []
@@ -39,6 +41,8 @@ test.describe('visual y accesibilidad', () => {
   test('el foco es visible y alcanza el selector de idioma con Tab', async ({ page }) => {
     test.skip(test.info().project.name !== 'escritorio')
     await page.goto('/es')
+    // Espera a que el esqueleto de carga sea reemplazado por la página real.
+    await page.locator('main#contenido').waitFor()
     await page.keyboard.press('Tab')
     await expect(page.locator('.saltar')).toBeFocused()
     let llego = false

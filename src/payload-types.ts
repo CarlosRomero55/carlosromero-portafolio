@@ -555,7 +555,7 @@ export interface Servicio {
    */
   herramientas?: string[] | null;
   grupo: 'datos' | 'sistemas';
-  icono?: ('grafico' | 'base' | 'rayo' | 'pantalla' | 'caja') | null;
+  icono?: ('grafico' | 'base' | 'rayo' | 'pantalla' | 'caja' | 'web') | null;
   /**
    * Ej.: Me entero de cómo va el negocio a fin de mes.
    */

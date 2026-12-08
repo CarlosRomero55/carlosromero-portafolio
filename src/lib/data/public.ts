@@ -104,7 +104,7 @@ export type ServicioPublico = {
   descripcion: string
   herramientas: string[]
   grupo: 'datos' | 'sistemas'
-  icono: 'grafico' | 'base' | 'rayo' | 'pantalla' | 'caja'
+  icono: 'grafico' | 'base' | 'rayo' | 'pantalla' | 'caja' | 'web'
   dolor: string | null
   entregables: string[]
   estado: 'disponible' | 'proximamente'
@@ -378,7 +378,7 @@ export const getCertificaciones = cacheado('certificaciones', async (locale: Loc
 export const getServicios = cacheado('servicios', async (locale: Locale): Promise<ServicioPublico[]> =>
   (await buscar('servicios', locale, publicado, 1)).map((d) => {
     const ej = d.proyectoEjemplo && typeof d.proyectoEjemplo === 'object' ? (d.proyectoEjemplo as Rec) : null
-    const iconos = ['grafico', 'base', 'rayo', 'pantalla', 'caja'] as const
+    const iconos = ['grafico', 'base', 'rayo', 'pantalla', 'caja', 'web'] as const
     return {
       id: id(d.id),
       nombre: str(d.nombre),

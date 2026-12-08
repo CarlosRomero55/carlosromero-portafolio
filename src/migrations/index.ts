@@ -3,6 +3,7 @@ import * as migration_20261113_182146_blob_storage from './20261113_182146_blob_
 import * as migration_20261113_195519_caso_estudio_y_catalogo from './20261113_195519_caso_estudio_y_catalogo';
 import * as migration_20261113_204237_articulos from './20261113_204237_articulos';
 import * as migration_20261118_013559_historia_pork from './20261118_013559_historia_pork';
+import * as migration_20261207_235634_icono_web from './20261207_235634_icono_web';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261118_013559_historia_pork.up,
     down: migration_20261118_013559_historia_pork.down,
-    name: '20261118_013559_historia_pork'
+    name: '20261118_013559_historia_pork',
+  },
+  {
+    up: migration_20261207_235634_icono_web.up,
+    down: migration_20261207_235634_icono_web.down,
+    name: '20261207_235634_icono_web'
   },
 ];
