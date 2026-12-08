@@ -2,6 +2,8 @@ import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 import type { ServicioPublico } from '@/lib/data/public'
 import { ruta, rutaProyecto } from '@/lib/rutas'
+import { textosDespertar } from '@/lib/textosDespertar'
+import { EnlaceDemo } from './EnlaceDemo'
 import { Icono } from './Icono'
 
 /** Área del formulario de contacto que corresponde a cada tipo de servicio. */
@@ -9,6 +11,7 @@ const AREA_POR_ICONO: Record<string, string> = { grafico: 'bi', base: 'ingenieri
 
 export async function TarjetaServicio({ locale, s, encabezado = 'h3' }: { locale: Locale; s: ServicioPublico; encabezado?: 'h2' | 'h3' }) {
   const t = await getTranslations({ locale, namespace: 'servicios' })
+  const despertar = await textosDespertar(locale)
   const Titulo = encabezado
   const cian = s.icono === 'base' || s.icono === 'pantalla'
   return (
@@ -57,9 +60,9 @@ export async function TarjetaServicio({ locale, s, encabezado = 'h3' }: { locale
             <span className="nota">{s.ejemplo ? t('ejemplo', { titulo: s.ejemplo.titulo }) : ''}</span>
             <span className="sv__enlaces">
               {s.demoUrl ? (
-                <a href={s.demoUrl} target="_blank" rel="noopener noreferrer">
+                <EnlaceDemo href={s.demoUrl} textos={despertar}>
                   {t('probarDemo')} ↗
-                </a>
+                </EnlaceDemo>
               ) : (
                 s.ejemplo && <a href={rutaProyecto(locale, s.ejemplo.slug)}>{t('verCaso')}</a>
               )}

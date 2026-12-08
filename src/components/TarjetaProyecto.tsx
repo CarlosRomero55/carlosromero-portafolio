@@ -2,9 +2,12 @@ import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 import type { ProyectoTarjeta } from '@/lib/data/public'
 import { rutaProyecto } from '@/lib/rutas'
+import { textosDespertar } from '@/lib/textosDespertar'
+import { EnlaceDemo } from './EnlaceDemo'
 
 export async function TarjetaProyecto({ locale, p, encabezado = 'h3' }: { locale: Locale; p: ProyectoTarjeta; encabezado?: 'h2' | 'h3' }) {
   const t = await getTranslations({ locale, namespace: 'proyectos' })
+  const despertar = await textosDespertar(locale)
   const Titulo = encabezado
   return (
     <article className="pc" data-proyecto={p.slug}>
@@ -46,9 +49,9 @@ export async function TarjetaProyecto({ locale, p, encabezado = 'h3' }: { locale
         )}
         <div className="pc__pie">
           {p.demo ? (
-            <a className="pc__externo" href={p.demo} target="_blank" rel="noopener noreferrer">
+            <EnlaceDemo className="pc__externo" href={p.demo} textos={despertar}>
               {t('probarDemo')} ↗
-            </a>
+            </EnlaceDemo>
           ) : p.repositorio ? (
             <a className="pc__externo" href={p.repositorio} target="_blank" rel="noopener noreferrer">
               GitHub ↗

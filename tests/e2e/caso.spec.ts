@@ -69,3 +69,14 @@ test.describe('proyectos, casos y catálogo', () => {
     await expect(page.getByRole('heading', { name: 'The story in 6 charts' })).toBeVisible()
   })
 })
+
+test('demo en servidor que duerme: muestra la pantalla de espera en vez de una pestaña en blanco', async ({ page }) => {
+  await page.goto('/es/proyectos/sistema-escolar')
+  await page.locator('.caso-acciones a', { hasText: 'Probar demo' }).click()
+  const d = page.locator('dialog.despertar')
+  await expect(d).toBeVisible()
+  await expect(d.locator('h2')).toHaveText(/Despertando la demo|La demo está lista/)
+  await expect(d.getByRole('progressbar')).toBeVisible()
+  await d.getByRole('button', { name: 'Cerrar' }).click()
+  await expect(d).toBeHidden()
+})

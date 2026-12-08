@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { EnlaceDemo } from '@/components/EnlaceDemo'
+import { textosDespertar } from '@/lib/textosDespertar'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Grafico } from '@/components/Grafico'
 import { Pagina } from '@/components/Pagina'
@@ -54,7 +56,7 @@ export default async function DetalleProyecto({ params }: P) {
   const datos = await cargar(locale, slug)
   if (!datos) notFound()
   const { proyecto: p, alternas } = datos
-  const [t, todos] = await Promise.all([getTranslations({ locale, namespace: 'proyectos' }), getProyectos(locale)])
+  const [t, todos, despertar] = await Promise.all([getTranslations({ locale, namespace: 'proyectos' }), getProyectos(locale), textosDespertar(locale)])
   const i = todos.findIndex((x) => x.id === p.id)
   const anterior = i > 0 ? todos[i - 1] : null
   const siguiente = i >= 0 && i < todos.length - 1 ? todos[i + 1] : null
@@ -231,9 +233,9 @@ export default async function DetalleProyecto({ params }: P) {
           {(p.repositorio || p.demo || p.enlaces.length > 0) && (
             <div className="caso-acciones">
               {p.demo && (
-                <a className="boton boton--primario" href={p.demo} target="_blank" rel="noopener noreferrer">
+                <EnlaceDemo className="boton boton--primario" href={p.demo} textos={despertar}>
                   {t('probarDemo')} ↗
-                </a>
+                </EnlaceDemo>
               )}
               {p.repositorio && (
                 <a

@@ -1827,6 +1827,56 @@ details.datos-tabla summary {
   color: var(--tinta-boton);
 }
 
+/* ——— Pantalla "Despertando la demo" ——— */
+.despertar {
+  width: min(30rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--s1);
+  color: var(--fg);
+}
+.despertar::backdrop {
+  background: rgb(8 12 18 / 0.7);
+}
+.despertar__cuerpo {
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+}
+.despertar h2 {
+  font-size: 1.35rem;
+}
+.despertar p {
+  margin: 0;
+  color: var(--fg-2);
+}
+.despertar__barra {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s2);
+  overflow: hidden;
+}
+.despertar__barra span {
+  display: block;
+  height: 100%;
+  background: var(--vio);
+  transition: width 1s linear;
+}
+.despertar__esqueleto {
+  display: grid;
+  gap: 0.6rem;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.despertar__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
 /* ——— Tono editorial en etiquetas ——— */
 .sobretitulo {
   font-family: var(--font);

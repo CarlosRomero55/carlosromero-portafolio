@@ -17,7 +17,7 @@ function cspPublica(nonce: string): string {
     `style-src 'self' 'unsafe-inline'`,
     `img-src 'self' data: blob: https://*.public.blob.vercel-storage.com`,
     `font-src 'self'`,
-    `connect-src 'self' https://challenges.cloudflare.com${dev ? ' ws:' : ''}`,
+    `connect-src 'self' https://challenges.cloudflare.com https://*.onrender.com${dev ? ' ws:' : ''}`,
     `frame-src https://challenges.cloudflare.com`,
     `object-src 'none'`,
     `base-uri 'self'`,

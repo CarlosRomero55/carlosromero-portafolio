@@ -233,5 +233,15 @@
     "promesa": "I put your business data in order so you decide with numbers, not hunches.",
     "caso": "Case study",
     "articulo": "Article"
+  },
+  "despertar": {
+    "titulo": "Waking up the demo…",
+    "texto": "This demo runs on a free server that sleeps when nobody uses it. It takes up to a minute to start; I will let you know when it is ready.",
+    "lista": "The demo is ready",
+    "abrir": "Open the demo",
+    "abrirYa": "Open it anyway",
+    "cerrar": "Close",
+    "tarda": "This is taking longer than usual. You can open it anyway: it will finish loading in the other tab.",
+    "listaTexto": "It is up: it opens in a new tab."
   }
 }

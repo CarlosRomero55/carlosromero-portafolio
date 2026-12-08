@@ -233,5 +233,15 @@
     "promesa": "Ordeno los datos de tu negocio para que decidas con cifras, no a ojo.",
     "caso": "Caso de estudio",
     "articulo": "Artículo"
+  },
+  "despertar": {
+    "titulo": "Despertando la demo…",
+    "texto": "Esta demo vive en un servidor gratuito que se apaga cuando nadie la usa. Tarda hasta un minuto en arrancar; te aviso cuando esté lista.",
+    "lista": "La demo está lista",
+    "abrir": "Abrir la demo",
+    "abrirYa": "Abrir de todas formas",
+    "cerrar": "Cerrar",
+    "tarda": "Está tardando más de lo normal. Puedes abrirla igual: terminará de cargar en la otra pestaña.",
+    "listaTexto": "Ya arrancó: se abre en una pestaña nueva."
   }
 }
